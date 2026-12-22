@@ -4,7 +4,7 @@
   "version": "1.9.4",
   "description": "识别当前页面的视频：整片 Range 拉取（带完整性校验）或交给 yt-dlp。页面内不画任何东西，全部从工具栏图标进入。",
   "minimum_chrome_version": "116",
-  "key": "",
+  "key": "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAyYX4ylm+DALb3GYHscHeVBoXbedmuFFD2E9yUD8em/RhH67lmEPA1THVUAavfh/ypGEHGVylqZajU19zf5BQOPNnLVQxqEJge207KXuVkaXLD1nLgNugkrxg+neZt0uIklvsTieS1dnm+SU7EvUsPDsBKumiK6UAUyA7ZfbO73FBrh4YXLn1ornQ64kLUeBOghmVgJfUN5kGUDAC94lVP42YIx2miB5JI18Ep4MeTkoBTAu0bvbJglZTU/TRW9BOxXGAdTVReMr6vRV1QqA7PxRo8R3W6CbZm+prLTV2jqUa/5vAkcONRP0j6StMu1QKHsK0KtKsvcasuAmxOovzdwIDAQAB",
   "icons": {
     "16": "icons/icon16.png",
     "48": "icons/icon48.png",
