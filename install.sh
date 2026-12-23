@@ -99,14 +99,23 @@ if [ "$RESULT" = "1" ]; then
   say "✓ native host 响应正常"
 else
   say "✗ native host 未按预期响应，请检查 $HOST_DIR"
+  exit 1
 fi
 
 # ---------------------------------------------------------------------------
 head_ "4. 注册到浏览器"
 
+REGISTERED=0
 write_manifest() {
-  local dir="$1" label="$2"
-  [ -d "$dir" ] || return 0
+  local profile="$1" label="$2"
+  if [ ! -d "$profile" ]; then
+    say "– 跳过 ${label}：未发现浏览器配置目录"
+    return 0
+  fi
+
+  # 新配置里通常只有浏览器主目录，NativeMessagingHosts 要由安装器创建。
+  local dir="$profile/NativeMessagingHosts"
+  mkdir -p "$dir"
   cat > "$dir/$HOST_NAME.json" <<EOF
 {
   "name": "$HOST_NAME",
@@ -118,19 +127,26 @@ write_manifest() {
   ]
 }
 EOF
-  say "✓ $label"
+  REGISTERED=$((REGISTERED + 1))
+  say "✓ $label → $dir/$HOST_NAME.json"
 }
 
 CHROME_SUPPORT="$HOME/Library/Application Support/Google/Chrome"
-write_manifest "$CHROME_SUPPORT/NativeMessagingHosts" "Google Chrome"
+write_manifest "$CHROME_SUPPORT" "Google Chrome"
 
-CHROMIUM_SUPPORT="$HOME/Library/Application Support/Chromium/NativeMessagingHosts"
+CHROMIUM_SUPPORT="$HOME/Library/Application Support/Chromium"
 write_manifest "$CHROMIUM_SUPPORT" "Chromium"
 
-write_manifest "$HOME/Library/Application Support/BraveSoftware/Brave-Browser/NativeMessagingHosts" "Brave"
-write_manifest "$HOME/Library/Application Support/Microsoft Edge/NativeMessagingHosts" "Microsoft Edge"
-write_manifest "$HOME/Library/Application Support/Vivaldi/NativeMessagingHosts" "Vivaldi"
-write_manifest "$HOME/Library/Application Support/Arc/NativeMessagingHosts" "Arc"
+write_manifest "$HOME/Library/Application Support/BraveSoftware/Brave-Browser" "Brave"
+write_manifest "$HOME/Library/Application Support/Microsoft Edge" "Microsoft Edge"
+write_manifest "$HOME/Library/Application Support/Vivaldi" "Vivaldi"
+write_manifest "$HOME/Library/Application Support/Arc" "Arc"
+
+if [ "$REGISTERED" -eq 0 ]; then
+  printf '\n✗ 没有发现可注册的 Chromium 浏览器。请先启动一次 Chrome / Edge 等浏览器，再重新运行 ./install.sh。\n' >&2
+  exit 1
+fi
+say "已注册 $REGISTERED 个浏览器"
 
 # ---------------------------------------------------------------------------
 head_ "安装完成"

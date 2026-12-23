@@ -82,6 +82,18 @@ if [ -f test/hostargs.test.py ]; then
   fi
 fi
 
+# 安装器不能只在“宿主能被直接 ping 通”时成功：还要在全新的浏览器配置
+# 目录里创建 NativeMessagingHosts 并写出正确注册文件。
+if [ -f test/install.test.py ]; then
+  iout="$("$MG_PY" test/install.test.py 2>&1)"
+  if [ $? -eq 0 ]; then
+    ok "$(printf '%-22s %3d 项检查' install.test.py "$(printf '%s\n' "$iout" | grep -c '^PASS' || true)")"
+  else
+    bad "install.test.py —— 安装/浏览器注册未通过："
+    printf '%s\n' "$iout" | tail -20 | sed 's/^/      /'
+  fi
+fi
+
 printf '  —— 合计 %d 项断言\n' "$TOTAL_PASS"
 
 # ---- 3. 反向验证 ---------------------------------------------------------
