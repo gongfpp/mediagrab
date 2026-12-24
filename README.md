@@ -1,5 +1,7 @@
 # MediaGrab
 
+[English](README.en.md) | 简体中文
+
 Chrome 扩展 + 本机服务，让你在任意视频页面点一下就把视频下下来。
 
 <p align="center">
@@ -253,3 +255,4 @@ PY=$(command -v python3)
   安装前请了解它们的许可。
 - 部分站点需要登录态：宿主支持从浏览器读取 Cookie（默认 Chrome）。
   Cookie 只在**你本机**使用，不上传任何地方。
+- 本项目使用 [MIT License](LICENSE) 开源。
