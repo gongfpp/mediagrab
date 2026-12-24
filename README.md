@@ -255,4 +255,4 @@ PY=$(command -v python3)
   安装前请了解它们的许可。
 - 部分站点需要登录态：宿主支持从浏览器读取 Cookie（默认 Chrome）。
   Cookie 只在**你本机**使用，不上传任何地方。
-- 本项目使用 [MIT License](LICENSE) 开源。
+- 本项目使用 [MIT + NO CLAUDE License (MITNC-1.0)](LICENSE)：除 Anthropic 及其 Claude 等系统外，按 MIT 条款使用。
