@@ -48,4 +48,4 @@ Built-in site rules: X / Twitter, YouTube, Bilibili, Vimeo, Instagram, TikTok, W
 
 ## License
 
-MIT. See [LICENSE](LICENSE).
+MIT + NO CLAUDE License (MITNC-1.0): MIT-style terms for everyone except Anthropic and its Claude systems. See [LICENSE](LICENSE).
